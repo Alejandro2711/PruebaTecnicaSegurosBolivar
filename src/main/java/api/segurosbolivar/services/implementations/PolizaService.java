@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
+import api.segurosbolivar.api.dtos.mapper.PersonaMapper;
 import api.segurosbolivar.api.dtos.mapper.PolizaMapper;
 import api.segurosbolivar.api.dtos.request.PolizaRequests.BeneficiarioRequest;
 import api.segurosbolivar.api.dtos.request.PolizaRequests.CrearPolizaSaludRequest;
@@ -45,6 +46,7 @@ public class PolizaService implements IPolizaService{
     private final IClienteService clienteService;
     private final IPersonaService personaService;
     private final PolizaMapper polizaMapper;
+    private final PersonaMapper personaMapper;
 
     @Override
     public List<PolizaResumenResponse> listarResumenPorCliente(Long clienteId) {
@@ -120,8 +122,9 @@ public class PolizaService implements IPolizaService{
             Persona persona =personaService.BuscarPersonaPorNumeroDocumentoTipoDocumento(beneficiario.getPersona().getNumeroDocumento(), beneficiario.getPersona().getTipoDocumento());
 
             if (persona != null) {
-                beneficiario.getPersona().setId(persona.getId());
-                 if (personaService.existePersonaPorEmail(beneficiario.getPersona().getEmail()) && !persona.getEmail().equals(beneficiario.getPersona().getEmail())) {
+                personaMapper.updatePersonaFromDto(beneficiario.getPersona(), persona);
+                beneficiario.setPersona(persona);
+                if (personaService.existePersonaPorEmail(beneficiario.getPersona().getEmail()) && !persona.getEmail().equals(beneficiario.getPersona().getEmail())) {
                     throw new ReglaNegocioException("El email " + beneficiario.getPersona().getEmail() + " ya existe y no corresponde al beneficiario");
                 }
             }
@@ -156,7 +159,8 @@ public class PolizaService implements IPolizaService{
             Persona persona = personaService.BuscarPersonaPorNumeroDocumentoTipoDocumento(miembroFamilia.getPersona().getNumeroDocumento(), miembroFamilia.getPersona().getTipoDocumento());
             
             if (persona != null) {
-                miembroFamilia.getPersona().setId(persona.getId());
+                personaMapper.updatePersonaFromDto(miembroFamilia.getPersona(), persona);
+                miembroFamilia.setPersona(persona);
                 if (personaService.existePersonaPorEmail(miembroFamilia.getPersona().getEmail()) && !persona.getEmail().equals(miembroFamilia.getPersona().getEmail())) {
                     throw new ReglaNegocioException("El email " + miembroFamilia.getPersona().getEmail() + " ya existe y no corresponde al miembro familiar");
                 }

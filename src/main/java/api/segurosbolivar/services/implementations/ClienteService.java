@@ -7,6 +7,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import api.segurosbolivar.api.dtos.mapper.ClienteMapper;
+import api.segurosbolivar.api.dtos.mapper.PersonaMapper;
 import api.segurosbolivar.api.dtos.request.ClienteRequest.ActualizarClienteRequest;
 import api.segurosbolivar.api.dtos.request.ClienteRequest.CrearClienteRequest;
 import api.segurosbolivar.api.dtos.response.ClienteResponse.DatosClienteResponse;
@@ -27,7 +28,9 @@ public class ClienteService implements IClienteService {
 
     private final IClienteRepository clienteRepository;
     private final IPersonaService personaService;
-    private final ClienteMapper clienteMapper;      
+    private final ClienteMapper clienteMapper;
+    private final PersonaMapper personaMapper;
+         
 
     @Override
     public DatosClienteResponse crear(CrearClienteRequest request) {
@@ -49,7 +52,9 @@ public class ClienteService implements IClienteService {
         Cliente clienteExistente = new Cliente();
 
         if (personaGuardada != null) {
-            persona.setId(personaGuardada.getId());
+
+            personaMapper.updatePersonaFromDto(persona, personaGuardada);
+            persona = personaGuardada;
             clienteExistente = clienteRepository.findByPersonaId(personaGuardada.getId()).orElse(null);
         }
 
