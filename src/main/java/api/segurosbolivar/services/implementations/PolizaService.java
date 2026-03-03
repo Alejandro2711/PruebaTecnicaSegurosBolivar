@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import api.segurosbolivar.api.dtos.mapper.PersonaMapper;
 import api.segurosbolivar.api.dtos.mapper.PolizaMapper;
@@ -90,6 +91,7 @@ public class PolizaService implements IPolizaService{
     }
 
     @Override
+    @Transactional
     public PolizaVidaResponse creaPolizaVida(CrearPolizaVidaRequest request) {
 
         log.debug("Creando póliza de vida con datos: {}", request);
@@ -119,7 +121,7 @@ public class PolizaService implements IPolizaService{
 
         for (Beneficiario beneficiario : polizaVida.getBeneficiarios()) {
             beneficiario.setPolizaVida(polizaVida);
-            Persona persona =personaService.BuscarPersonaPorNumeroDocumentoTipoDocumento(beneficiario.getPersona().getNumeroDocumento(), beneficiario.getPersona().getTipoDocumento());
+            Persona persona =personaService.buscarPersonaPorNumeroDocumentoTipoDocumento(beneficiario.getPersona().getNumeroDocumento(), beneficiario.getPersona().getTipoDocumento());
 
             if (persona != null) {
                 personaMapper.updatePersonaFromDto(beneficiario.getPersona(), persona);
@@ -143,6 +145,7 @@ public class PolizaService implements IPolizaService{
     }
 
     @Override
+    @Transactional
     public PolizaSaludResponse creaPolizaSalud(CrearPolizaSaludRequest request) {
         log.debug("Creando póliza de salud con datos: {}", request);
         Cliente cliente = clienteService.obtenerClientePorId(request.clienteId());
@@ -156,7 +159,7 @@ public class PolizaService implements IPolizaService{
         for (MiembroFamilia miembroFamilia : polizaSalud.getMiembrosFamilia()) {
             miembroFamilia.setPolizaSalud(polizaSalud);
 
-            Persona persona = personaService.BuscarPersonaPorNumeroDocumentoTipoDocumento(miembroFamilia.getPersona().getNumeroDocumento(), miembroFamilia.getPersona().getTipoDocumento());
+            Persona persona = personaService.buscarPersonaPorNumeroDocumentoTipoDocumento(miembroFamilia.getPersona().getNumeroDocumento(), miembroFamilia.getPersona().getTipoDocumento());
             
             if (persona != null) {
                 personaMapper.updatePersonaFromDto(miembroFamilia.getPersona(), persona);
@@ -176,6 +179,7 @@ public class PolizaService implements IPolizaService{
     }
 
     @Override
+    @Transactional
     public PolizaVehiculoResponse creaPolizaVehiculo(CrearPolizaVehiculoRequest request) {
         log.debug("Creando póliza de vehículo con datos: {}", request);
         Cliente cliente = clienteService.obtenerClientePorId(request.clienteId());

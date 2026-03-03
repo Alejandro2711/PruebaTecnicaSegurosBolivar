@@ -27,7 +27,9 @@ import java.util.List;
 @SuperBuilder
 public class PolizaVida extends Poliza {
 
-    /** Monto asegurado en caso de fallecimiento */
+    /** 
+     * Monto asegurado en caso de fallecimiento 
+     */
     @Column(name = "monto_asegurado", nullable = false, precision = 15, scale = 2)
     private BigDecimal montoAsegurado;
 

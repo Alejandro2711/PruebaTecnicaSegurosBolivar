@@ -25,7 +25,9 @@ import java.util.List;
 @SuperBuilder
 public class PolizaVehiculo extends Poliza {
 
-    /** Vehículos cubiertos por esta póliza */
+    /** 
+     * Vehículos cubiertos por esta póliza 
+     */
     @OneToMany(mappedBy = "polizaVehiculo", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Vehiculo> vehiculos;
 }

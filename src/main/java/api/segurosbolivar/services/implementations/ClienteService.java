@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import api.segurosbolivar.api.dtos.mapper.ClienteMapper;
 import api.segurosbolivar.api.dtos.mapper.PersonaMapper;
@@ -33,6 +34,7 @@ public class ClienteService implements IClienteService {
          
 
     @Override
+    @Transactional
     public DatosClienteResponse crear(CrearClienteRequest request) {
         log.info("Creando cliente: {}", request.email());
 
@@ -47,7 +49,7 @@ public class ClienteService implements IClienteService {
         }
         Persona persona = clienteMapper.toEntity(request);
 
-        Persona personaGuardada = personaService.BuscarPersonaPorNumeroDocumentoTipoDocumento(request.numeroDocumento(), request.tipoDocumento());
+        Persona personaGuardada = personaService.buscarPersonaPorNumeroDocumentoTipoDocumento(request.numeroDocumento(), request.tipoDocumento());
 
         Cliente clienteExistente = new Cliente();
 
@@ -96,6 +98,7 @@ public class ClienteService implements IClienteService {
     }
 
     @Override
+    @Transactional
     public void eliminar(Long id) {
         log.info("Eliminando cliente por ID: {}", id);
 
@@ -111,6 +114,7 @@ public class ClienteService implements IClienteService {
     }
 
     @Override
+    @Transactional
     public DatosClienteResponse actualizar(Long id, ActualizarClienteRequest request) {
         log.info("Actualizando cliente ID: {} con datos: {}", id, request);
 

@@ -11,7 +11,6 @@ import api.segurosbolivar.api.dtos.request.PolizaRequests.CrearPolizaVehiculoReq
 import api.segurosbolivar.api.dtos.request.PolizaRequests.CrearPolizaVidaRequest;
 import api.segurosbolivar.api.dtos.request.PolizaRequests.MiembroFamiliaRequest;
 import api.segurosbolivar.api.dtos.request.PolizaRequests.VehiculoRequest;
-import api.segurosbolivar.api.dtos.response.ClienteResponse.DatosClienteResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.BeneficiarioResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.MiembroFamiliaResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaResumenResponse;
@@ -20,7 +19,6 @@ import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaVehiculoRespons
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaVidaResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.VehiculoResponse;
 import api.segurosbolivar.domain.entities.Beneficiario;
-import api.segurosbolivar.domain.entities.Cliente;
 import api.segurosbolivar.domain.entities.MiembroFamilia;
 import api.segurosbolivar.domain.entities.Poliza;
 import api.segurosbolivar.domain.entities.PolizaSalud;
@@ -28,22 +26,12 @@ import api.segurosbolivar.domain.entities.PolizaVehiculo;
 import api.segurosbolivar.domain.entities.PolizaVida;
 import api.segurosbolivar.domain.entities.Vehiculo;
 
-@Mapper(componentModel = "spring") 
+@Mapper(componentModel = "spring", uses = {ClienteMapper.class}) 
 public interface PolizaMapper {
 
     PolizaResumenResponse toResumenResponse(Poliza poliza);
 
     List<PolizaResumenResponse> toResumenResponseList(List<Poliza> polizas);
-
-    @Mapping(target = "id", source = "cliente.id")
-    @Mapping(target = "tipoDocumento", source = "cliente.persona.tipoDocumento")
-    @Mapping(target = "numeroDocumento", source = "cliente.persona.numeroDocumento")
-    @Mapping(target = "nombres", source = "cliente.persona.nombres")
-    @Mapping(target = "apellidos", source = "cliente.persona.apellidos")
-    @Mapping(target = "email", source = "cliente.persona.email")
-    @Mapping(target = "telefono", source = "cliente.persona.telefono")
-    @Mapping(target = "fechaNacimiento", source = "cliente.persona.fechaNacimiento")
-    DatosClienteResponse toResponse(Cliente cliente);
 
     @Mapping(target = "id", source = "beneficiario.id")
     @Mapping(target = "nombres", source = "beneficiario.persona.nombres")
@@ -69,6 +57,7 @@ public interface PolizaMapper {
 
     PolizaSaludResponse toPolizaSaludResponse(PolizaSalud poliza);
 
+    @Mapping(target = "id", source = "poliza.id")
     PolizaVidaResponse toPolizaVidaResponse(PolizaVida poliza);
 
     PolizaVehiculoResponse toPolizaVehiculoResponse(PolizaVehiculo poliza);

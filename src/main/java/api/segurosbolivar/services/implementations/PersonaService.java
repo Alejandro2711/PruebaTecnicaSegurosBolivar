@@ -17,7 +17,7 @@ public class PersonaService implements IPersonaService {
     private final IPersonaRepository personaRepository;
 
     @Override
-    public Persona BuscarPersonaPorNumeroDocumentoTipoDocumento(String numeroDocumento, TipoDocumento tipoDocumento) {
+    public Persona buscarPersonaPorNumeroDocumentoTipoDocumento(String numeroDocumento, TipoDocumento tipoDocumento) {
         return personaRepository.findByNumeroDocumentoAndTipoDocumento(numeroDocumento, tipoDocumento).orElse(null);
     }
 

@@ -27,12 +27,16 @@ import java.util.List;
 @SuperBuilder
 public class PolizaSalud extends Poliza {
 
-    /** Tipo de cobertura de la póliza de salud */
+    /** 
+     * Tipo de cobertura de la póliza de salud 
+     */
     @Enumerated(EnumType.STRING)
     @Column(name = "cobertura", nullable = false, length = 30)
     private CoberturaSalud cobertura;
 
-    /** Miembros familiares cubiertos (padres, cónyuge, hijos) */
+    /** 
+     * Miembros familiares cubiertos (padres, cónyuge, hijos) 
+     */
     @OneToMany(mappedBy = "polizaSalud", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<MiembroFamilia> miembrosFamilia;
 }
