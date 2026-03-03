@@ -37,7 +37,7 @@ public class MiembroFamilia {
     @Column(name = "tarifaAdicional")
     private java.math.BigDecimal tarifaAdicional;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinColumn(name = "polizaSaludId", nullable = false)
     private PolizaSalud polizaSalud;
 

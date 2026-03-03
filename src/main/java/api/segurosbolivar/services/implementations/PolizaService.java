@@ -13,14 +13,18 @@ import api.segurosbolivar.api.dtos.request.PolizaRequests.CrearPolizaVidaRequest
 import api.segurosbolivar.api.dtos.response.PolizaResponse.BeneficiarioResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaResumenResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaSaludResponse;
+import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaVehiculoResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaVidaResponse;
 import api.segurosbolivar.domain.entities.Beneficiario;
 import api.segurosbolivar.domain.entities.Cliente;
+import api.segurosbolivar.domain.entities.MiembroFamilia;
 import api.segurosbolivar.domain.entities.Persona;
 import api.segurosbolivar.domain.entities.Poliza;
 import api.segurosbolivar.domain.entities.PolizaSalud;
 import api.segurosbolivar.domain.entities.PolizaVehiculo;
 import api.segurosbolivar.domain.entities.PolizaVida;
+import api.segurosbolivar.domain.entities.Vehiculo;
+import api.segurosbolivar.domain.enums.CoberturaSalud;
 import api.segurosbolivar.domain.enums.EstadoPoliza;
 import api.segurosbolivar.domain.enums.TipoPoliza;
 import api.segurosbolivar.domain.exceptions.RecursoNoEncontradoException;
@@ -137,19 +141,91 @@ public class PolizaService implements IPolizaService{
 
     @Override
     public PolizaSaludResponse creaPolizaSalud(CrearPolizaSaludRequest request) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'creaPolizaSalud'");
+        log.debug("Creando póliza de salud con datos: {}", request);
+        Cliente cliente = clienteService.obtenerClientePorId(request.clienteId());
+
+        validarCoberturaSalud(request);
+
+        PolizaSalud polizaSalud = polizaMapper.toPolizaSalud(request);
+        polizaSalud.setCliente(cliente);
+        polizaSalud.setNumeroPoliza(generarNumeroPoliza("SAL"));
+
+        for (MiembroFamilia miembroFamilia : polizaSalud.getMiembrosFamilia()) {
+            miembroFamilia.setPolizaSalud(polizaSalud);
+
+            Persona persona = personaService.BuscarPersonaPorNumeroDocumentoTipoDocumento(miembroFamilia.getPersona().getNumeroDocumento(), miembroFamilia.getPersona().getTipoDocumento());
+            
+            if (persona != null) {
+                miembroFamilia.getPersona().setId(persona.getId());
+                if (personaService.existePersonaPorEmail(miembroFamilia.getPersona().getEmail()) && !persona.getEmail().equals(miembroFamilia.getPersona().getEmail())) {
+                    throw new ReglaNegocioException("El email " + miembroFamilia.getPersona().getEmail() + " ya existe y no corresponde al miembro familiar");
+                }
+            }
+            else {
+                if (personaService.existePersonaPorEmail(miembroFamilia.getPersona().getEmail())) {
+                    throw new ReglaNegocioException("El email " + miembroFamilia.getPersona().getEmail() + " ya esta en uso");
+                }
+            }
+        }
+        PolizaSalud polizaGuardada = (PolizaSalud) polizaRepository.save(polizaSalud);
+        return polizaMapper.toPolizaSaludResponse(polizaGuardada);
     }
 
     @Override
-    public PolizaVehiculo creaPolizaVehiculo(CrearPolizaVehiculoRequest request) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'creaPolizaVehiculo'");
+    public PolizaVehiculoResponse creaPolizaVehiculo(CrearPolizaVehiculoRequest request) {
+        log.debug("Creando póliza de vehículo con datos: {}", request);
+        Cliente cliente = clienteService.obtenerClientePorId(request.clienteId());
+
+        PolizaVehiculo polizaVehiculo = polizaMapper.toPolizaVehiculo(request);
+        polizaVehiculo.setCliente(cliente);
+        polizaVehiculo.setNumeroPoliza(generarNumeroPoliza("VEH"));
+
+        for (Vehiculo vehiculo : polizaVehiculo.getVehiculos()) {
+            vehiculo.setPolizaVehiculo(polizaVehiculo);
+        }
+
+        PolizaVehiculo polizaGuardada = (PolizaVehiculo) polizaRepository.save(polizaVehiculo);
+        return polizaMapper.toPolizaVehiculoResponse(polizaGuardada);
     }
 
     /** Genera un número único de póliza con prefijo del tipo */
     private String generarNumeroPoliza(String prefijo) {
         return prefijo + "-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+    }
+
+    /**
+     * Valida que los miembros familiares correspondan al tipo de cobertura de salud.
+     */
+    private void validarCoberturaSalud(CrearPolizaSaludRequest request) {
+        if (request.cobertura() == CoberturaSalud.SOLO_CLIENTE) {
+            if (request.miembrosFamilia() != null && !request.miembrosFamilia().isEmpty()) {
+                throw new ReglaNegocioException(
+                        "La cobertura SOLO_CLIENTE no permite agregar miembros familiares.");
+            }
+            return;
+        }
+
+        if (request.miembrosFamilia() == null || request.miembrosFamilia().isEmpty()) return;
+
+        if (request.cobertura() == CoberturaSalud.CLIENTE_PADRES) {
+            boolean tieneParentescosInvalidos = request.miembrosFamilia().stream()
+                    .anyMatch(m -> !m.parentesco().equalsIgnoreCase("PADRE")
+                            && !m.parentesco().equalsIgnoreCase("MADRE"));
+            if (tieneParentescosInvalidos) {
+                throw new ReglaNegocioException(
+                        "La cobertura CLIENTE_PADRES solo permite miembros con parentesco PADRE o MADRE.");
+            }
+        }
+
+        if (request.cobertura() == CoberturaSalud.CLIENTE_FAMILIA) {
+            boolean tieneParentescosInvalidos = request.miembrosFamilia().stream()
+                    .anyMatch(m -> !m.parentesco().equalsIgnoreCase("CONYUGE")
+                            && !m.parentesco().equalsIgnoreCase("HIJO"));
+            if (tieneParentescosInvalidos) {
+                throw new ReglaNegocioException(
+                        "La cobertura CLIENTE_FAMILIA solo permite miembros con parentesco CONYUGE o HIJO.");
+            }
+        }
     }
 
 }

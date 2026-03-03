@@ -11,10 +11,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import api.segurosbolivar.api.dtos.request.PolizaRequests.CrearPolizaSaludRequest;
+import api.segurosbolivar.api.dtos.request.PolizaRequests.CrearPolizaVehiculoRequest;
 import api.segurosbolivar.api.dtos.request.PolizaRequests.CrearPolizaVidaRequest;
 import api.segurosbolivar.api.dtos.response.ApiResponseApp;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.BeneficiarioResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaResumenResponse;
+import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaSaludResponse;
+import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaVehiculoResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaVidaResponse;
 import api.segurosbolivar.services.interfaces.IPolizaService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -134,5 +138,53 @@ public class PolizaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(
                 ApiResponseApp.ok(
                         polizaService.creaPolizaVida(request), "Póliza de vida creada exitosamente"));
+    }
+
+    /**
+     * Crea una póliza de vehículo para un cliente.
+     * Un cliente puede tener múltiples pólizas de vehículo.
+     *
+     * @param request datos de la póliza con los vehículos a asegurar
+     * @return póliza creada con status 201
+     */
+    @PostMapping("/vehiculo")
+    @Operation(summary = "Crear póliza de vehículo",
+               description = "Crea una póliza de vehículo. Un cliente puede tener N vehículos asegurados.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Póliza creada exitosamente"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
+            @ApiResponse(responseCode = "404", description = "Cliente no encontrado"),
+            @ApiResponse(responseCode = "500", description = "Error interno del servidor")
+    })
+    public ResponseEntity<ApiResponseApp<PolizaVehiculoResponse>> crearVehiculo(
+            @Valid @RequestBody CrearPolizaVehiculoRequest request
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                ApiResponseApp.ok(
+                        polizaService.creaPolizaVehiculo(request), "Póliza de vehículo creada exitosamente"));
+    }
+
+    /**
+     * Crea una póliza de salud para un cliente.
+     *
+     * @param request datos con tipo de cobertura y miembros familiares
+     * @return póliza creada con status 201
+     */
+    @PostMapping("/salud")
+    @Operation(summary = "Crear póliza de salud",
+               description = "Crea una póliza de salud con cobertura: SOLO_CLIENTE, CLIENTE_PADRES o CLIENTE_FAMILIA")
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Póliza creada exitosamente"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
+            @ApiResponse(responseCode = "404", description = "Cliente no encontrado"),
+            @ApiResponse(responseCode = "422", description = "Regla de cobertura violada"),
+            @ApiResponse(responseCode = "500", description = "Error interno del servidor")
+    })
+    public ResponseEntity<ApiResponseApp<PolizaSaludResponse>> crearSalud(
+            @Valid @RequestBody CrearPolizaSaludRequest request
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                ApiResponseApp.ok(
+                        polizaService.creaPolizaSalud(request), "Póliza de salud creada exitosamente"));
     }
 }

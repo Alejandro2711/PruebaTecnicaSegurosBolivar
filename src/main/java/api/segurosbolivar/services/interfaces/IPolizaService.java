@@ -8,8 +8,8 @@ import api.segurosbolivar.api.dtos.request.PolizaRequests.CrearPolizaVidaRequest
 import api.segurosbolivar.api.dtos.response.PolizaResponse.BeneficiarioResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaResumenResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaSaludResponse;
+import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaVehiculoResponse;
 import api.segurosbolivar.api.dtos.response.PolizaResponse.PolizaVidaResponse;
-import api.segurosbolivar.domain.entities.PolizaVehiculo;
 
 public interface IPolizaService {
 
@@ -23,6 +23,6 @@ public interface IPolizaService {
 
     PolizaSaludResponse creaPolizaSalud(CrearPolizaSaludRequest request);
 
-    PolizaVehiculo creaPolizaVehiculo(CrearPolizaVehiculoRequest request);
+    PolizaVehiculoResponse creaPolizaVehiculo(CrearPolizaVehiculoRequest request);
 
 }

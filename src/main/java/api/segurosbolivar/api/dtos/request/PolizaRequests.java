@@ -137,6 +137,7 @@ public class PolizaRequests {
 
             LocalDate fechaFin,
 
+            @Valid
             @NotEmpty(message = "Debe incluir al menos un vehículo")
             List<VehiculoRequest> vehiculos
     ) {}
