@@ -20210,3 +20210,313 @@ Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: No se puede insertar
 2026-03-02 23:47:07.666 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.18]
 2026-03-02 23:47:07.703 INFO  [restartedMain] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 308 ms
 2026-03-02 23:47:07.746 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Starting...
+2026-03-02 23:47:07.915 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-8 - Added connection ConnectionID:71 ClientConnectionId: 48f74350-2774-457a-9236-8d74ed8ebbde
+2026-03-02 23:47:07.915 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Start completed.
+2026-03-02 23:47:08.007 INFO  [restartedMain] org.flywaydb.core.FlywayExecutor - Database: jdbc:sqlserver://localhost:1433;concatNullYieldsNull=ON;quotedIdentifier=ON;connectRetryInterval=10;connectRetryCount=1;maxResultBuffer=-1;sendTemporalDataTypesAsStringForBulkCopy=true;delayLoadingLobs=true;useFmtOnly=false;vectorTypeSupport=v1;cacheBulkCopyMetadata=false;bulkCopyForBatchInsertAllowEncryptedValueModifications=false;bulkCopyForBatchInsertTableLock=false;bulkCopyForBatchInsertKeepNulls=false;bulkCopyForBatchInsertKeepIdentity=false;bulkCopyForBatchInsertFireTriggers=false;bulkCopyForBatchInsertCheckConstraints=false;bulkCopyForBatchInsertBatchSize=0;useBulkCopyForBatchInsert=false;cancelQueryTimeout=-1;sslProtocol=TLS;calcBigDecimalPrecision=false;useDefaultJaasConfig=false;jaasConfigurationName=SQLJDBCDriver;statementPoolingCacheSize=0;serverPreparedStatementDiscardThreshold=10;enablePrepareOnFirstPreparedStatementCall=false;fips=false;socketTimeout=0;authentication=NotSpecified;authenticationScheme=nativeAuthentication;xopenStates=false;datetimeParameterType=datetime2;sendTimeAsDatetime=true;replication=false;trustStoreType=JKS;trustServerCertificate=true;TransparentNetworkIPResolution=true;iPAddressPreference=IPv4First;serverNameAsACE=false;sendStringParametersAsUnicode=true;selectMethod=direct;responseBuffering=adaptive;queryTimeout=-1;packetSize=8000;multiSubnetFailover=false;loginTimeout=30;lockTimeout=-1;lastUpdateCount=true;useDefaultGSSCredential=false;prepareMethod=prepexec;encrypt=True;disableStatementPooling=true;databaseName=DB_SegurosBolivar;columnEncryptionSetting=Disabled;applicationName=Microsoft JDBC Driver for SQL Server;applicationIntent=readwrite; (Microsoft SQL Server 17.0)
+2026-03-02 23:47:08.016 WARN  [restartedMain] o.f.c.i.database.base.Database - Using SQL Server 17.0 which is newer than the version Flyway has been verified with. The latest verified version of SQL Server is 16.0.
+2026-03-02 23:47:08.024 INFO  [restartedMain] o.f.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.005s)
+2026-03-02 23:47:08.034 INFO  [restartedMain] o.f.core.internal.command.DbMigrate - Current version of schema [dbo]: 2
+2026-03-02 23:47:08.035 INFO  [restartedMain] o.f.core.internal.command.DbMigrate - Schema [dbo] is up to date. No migration necessary.
+2026-03-02 23:47:08.053 INFO  [restartedMain] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-02 23:47:08.077 INFO  [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-02 23:47:08.079 WARN  [restartedMain] org.hibernate.orm.deprecation - HHH90000025: SQLServerDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-02 23:47:08.080 INFO  [restartedMain] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:sqlserver://localhost:1433;concatNullYieldsNull=ON;quotedIdentifier=ON;connectRetryInterval=10;connectRetryCount=1;maxResultBuffer=-1;sendTemporalDataTypesAsStringForBulkCopy=true;delayLoadingLobs=true;useFmtOnly=false;vectorTypeSupport=v1;cacheBulkCopyMetadata=false;bulkCopyForBatchInsertAllowEncryptedValueModifications=false;bulkCopyForBatchInsertTableLock=false;bulkCopyForBatchInsertKeepNulls=false;bulkCopyForBatchInsertKeepIdentity=false;bulkCopyForBatchInsertFireTriggers=false;bulkCopyForBatchInsertCheckConstraints=false;bulkCopyForBatchInsertBatchSize=0;useBulkCopyForBatchInsert=false;cancelQueryTimeout=-1;sslProtocol=TLS;calcBigDecimalPrecision=false;useDefaultJaasConfig=false;jaasConfigurationName=SQLJDBCDriver;statementPoolingCacheSize=0;serverPreparedStatementDiscardThreshold=10;enablePrepareOnFirstPreparedStatementCall=false;fips=false;socketTimeout=0;authentication=NotSpecified;authenticationScheme=nativeAuthentication;xopenStates=false;datetimeParameterType=datetime2;sendTimeAsDatetime=true;replication=false;trustStoreType=JKS;trustServerCertificate=true;TransparentNetworkIPResolution=true;iPAddressPreference=IPv4First;serverNameAsACE=false;sendStringParametersAsUnicode=true;selectMethod=direct;responseBuffering=adaptive;queryTimeout=-1;packetSize=8000;multiSubnetFailover=false;loginTimeout=30;lockTimeout=-1;lastUpdateCount=true;useDefaultGSSCredential=false;prepareMethod=prepexec;encrypt=True;disableStatementPooling=true;databaseName=DB_SegurosBolivar;columnEncryptionSetting=Disabled;applicationName=Microsoft JDBC Driver for SQL Server;applicationIntent=readwrite;]
+	Database driver: Microsoft JDBC Driver 13.2 for SQL Server
+	Database dialect: SQLServerDialect
+	Database version: 17.0
+	Default catalog/schema: DB_SegurosBolivar/dbo
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 128
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-02 23:47:08.249 INFO  [restartedMain] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-02 23:47:08.289 INFO  [restartedMain] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-02 23:47:08.396 WARN  [restartedMain] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-02 23:47:08.506 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-03-02 23:47:08.510 INFO  [restartedMain] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-03-02 23:47:08.512 INFO  [restartedMain] a.s.SegurosbolivarApplication - Started SegurosbolivarApplication in 1.145 seconds (process running for 113.486)
+2026-03-02 23:47:08.514 INFO  [restartedMain] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-03-02 23:47:08.658 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-02 23:47:08.658 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-03-02 23:47:08.659 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-03-02 23:47:08.700 DEBUG [http-nio-8080-exec-1] a.s.s.implementations.PolizaService - Creando póliza de vehículo con datos: CrearPolizaVehiculoRequest[clienteId=1, primaMensual=0, fechaInicio=2026-03-03, fechaFin=2026-03-03, vehiculos=[VehiculoRequest[placa=string, marca=string, modelo=string, anio=1073741824, color=string, vin=string]]]
+2026-03-02 23:47:08.705 DEBUG [http-nio-8080-exec-1] org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.activo,
+        c1_0.fecha_actualizacion,
+        c1_0.fecha_creacion,
+        c1_0.persona_id 
+    from
+        clientes c1_0 
+    where
+        c1_0.id=?
+2026-03-02 23:47:08.714 DEBUG [http-nio-8080-exec-1] org.hibernate.SQL - 
+    insert 
+    into
+        polizas
+        (cliente_id, estado, fecha_actualizacion, fecha_creacion, fecha_fin, fecha_inicio, numero_poliza, prima_mensual, tipo_poliza) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, 'VEHICULO')
+2026-03-02 23:47:08.720 DEBUG [http-nio-8080-exec-1] org.hibernate.SQL - 
+    insert 
+    into
+        polizas_vehiculo
+        (id) 
+    values
+        (?)
+2026-03-02 23:47:08.725 DEBUG [http-nio-8080-exec-1] org.hibernate.SQL - 
+    insert 
+    into
+        vehiculos
+        (anio, color, fecha_actualizacion, fecha_creacion, marca, modelo, placa, poliza_vehiculo_id, vin) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-03-02 23:47:08.755 DEBUG [http-nio-8080-exec-1] org.hibernate.SQL - 
+    select
+        p1_0.id,
+        p1_0.apellidos,
+        p1_0.email,
+        p1_0.fecha_actualizacion,
+        p1_0.fecha_creacion,
+        p1_0.fecha_nacimiento,
+        p1_0.nombres,
+        p1_0.numero_documento,
+        p1_0.telefono,
+        p1_0.tipo_documento 
+    from
+        personas p1_0 
+    where
+        p1_0.id=?
+2026-03-02 23:47:54.655 WARN  [http-nio-8080-exec-2] a.s.a.e.GlobalExceptionHandler - Errores de validación: {miembrosFamilia[0].fechaNacimiento=La fecha de nacimiento debe ser en el pasado, miembrosFamilia[0].email=El email no es válido}
+2026-03-02 23:47:54.659 WARN  [http-nio-8080-exec-2] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<api.segurosbolivar.api.dtos.response.ApiResponseApp<api.segurosbolivar.api.dtos.response.PolizaResponse$PolizaSaludResponse>> api.segurosbolivar.api.controllers.PolizaController.crearSalud(api.segurosbolivar.api.dtos.request.PolizaRequests$CrearPolizaSaludRequest) with 2 errors: [Field error in object 'crearPolizaSaludRequest' on field 'miembrosFamilia[0].fechaNacimiento': rejected value [2026-03-03]; codes [Past.crearPolizaSaludRequest.miembrosFamilia[0].fechaNacimiento,Past.crearPolizaSaludRequest.miembrosFamilia.fechaNacimiento,Past.miembrosFamilia[0].fechaNacimiento,Past.miembrosFamilia.fechaNacimiento,Past.fechaNacimiento,Past.java.time.LocalDate,Past]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [crearPolizaSaludRequest.miembrosFamilia[0].fechaNacimiento,miembrosFamilia[0].fechaNacimiento]; arguments []; default message [miembrosFamilia[0].fechaNacimiento]]; default message [La fecha de nacimiento debe ser en el pasado]] [Field error in object 'crearPolizaSaludRequest' on field 'miembrosFamilia[0].email': rejected value [string]; codes [Email.crearPolizaSaludRequest.miembrosFamilia[0].email,Email.crearPolizaSaludRequest.miembrosFamilia.email,Email.miembrosFamilia[0].email,Email.miembrosFamilia.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [crearPolizaSaludRequest.miembrosFamilia[0].email,miembrosFamilia[0].email]; arguments []; default message [miembrosFamilia[0].email],[Ljakarta.validation.constraints.Pattern$Flag;@19c2d3c3,.*]; default message [El email no es válido]] ]
+2026-03-02 23:48:18.262 DEBUG [http-nio-8080-exec-4] a.s.s.implementations.PolizaService - Creando póliza de salud con datos: CrearPolizaSaludRequest[clienteId=9007199254740991, primaMensual=0, fechaInicio=2026-03-03, fechaFin=2026-03-03, cobertura=SOLO_CLIENTE, miembrosFamilia=[MiembroFamiliaRequest[tipoDocumento=CC, numeroDocumento=string, nombres=string, apellidos=string, email=alejo@gmail.com, telefono=string, fechaNacimiento=2000-03-03, parentesco=string, tarifaAdicional=0]]]
+2026-03-02 23:48:18.287 DEBUG [http-nio-8080-exec-4] org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.activo,
+        c1_0.fecha_actualizacion,
+        c1_0.fecha_creacion,
+        c1_0.persona_id 
+    from
+        clientes c1_0 
+    where
+        c1_0.id=?
+2026-03-02 23:48:18.294 WARN  [http-nio-8080-exec-4] a.s.a.e.GlobalExceptionHandler - Recurso no encontrado: Cliente con id '9007199254740991' no fue encontrado
+2026-03-02 23:48:18.297 WARN  [http-nio-8080-exec-4] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [api.segurosbolivar.domain.exceptions.RecursoNoEncontradoException: Cliente con id '9007199254740991' no fue encontrado]
+2026-03-02 23:48:24.299 DEBUG [http-nio-8080-exec-5] a.s.s.implementations.PolizaService - Creando póliza de salud con datos: CrearPolizaSaludRequest[clienteId=1, primaMensual=0, fechaInicio=2026-03-03, fechaFin=2026-03-03, cobertura=SOLO_CLIENTE, miembrosFamilia=[MiembroFamiliaRequest[tipoDocumento=CC, numeroDocumento=string, nombres=string, apellidos=string, email=alejo@gmail.com, telefono=string, fechaNacimiento=2000-03-03, parentesco=string, tarifaAdicional=0]]]
+2026-03-02 23:48:24.302 DEBUG [http-nio-8080-exec-5] org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.activo,
+        c1_0.fecha_actualizacion,
+        c1_0.fecha_creacion,
+        c1_0.persona_id 
+    from
+        clientes c1_0 
+    where
+        c1_0.id=?
+2026-03-02 23:48:24.308 WARN  [http-nio-8080-exec-5] a.s.a.e.GlobalExceptionHandler - Regla de negocio violada: La cobertura SOLO_CLIENTE no permite agregar miembros familiares.
+2026-03-02 23:48:24.309 WARN  [http-nio-8080-exec-5] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [api.segurosbolivar.domain.exceptions.ReglaNegocioException: La cobertura SOLO_CLIENTE no permite agregar miembros familiares.]
+2026-03-02 23:50:10.473 DEBUG [http-nio-8080-exec-7] a.s.s.implementations.PolizaService - Creando póliza de salud con datos: CrearPolizaSaludRequest[clienteId=1, primaMensual=0, fechaInicio=2026-03-03, fechaFin=2026-03-03, cobertura=CLIENTE_FAMILIA, miembrosFamilia=[MiembroFamiliaRequest[tipoDocumento=CC, numeroDocumento=string, nombres=string, apellidos=string, email=alejo@gmail.com, telefono=string, fechaNacimiento=2000-03-03, parentesco=string, tarifaAdicional=0]]]
+2026-03-02 23:50:10.494 DEBUG [http-nio-8080-exec-7] org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.activo,
+        c1_0.fecha_actualizacion,
+        c1_0.fecha_creacion,
+        c1_0.persona_id 
+    from
+        clientes c1_0 
+    where
+        c1_0.id=?
+2026-03-02 23:50:10.502 WARN  [http-nio-8080-exec-7] a.s.a.e.GlobalExceptionHandler - Regla de negocio violada: La cobertura CLIENTE_FAMILIA solo permite miembros con parentesco CONYUGE o HIJO.
+2026-03-02 23:50:10.503 WARN  [http-nio-8080-exec-7] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [api.segurosbolivar.domain.exceptions.ReglaNegocioException: La cobertura CLIENTE_FAMILIA solo permite miembros con parentesco CONYUGE o HIJO.]
+2026-03-02 23:50:23.523 DEBUG [http-nio-8080-exec-8] a.s.s.implementations.PolizaService - Creando póliza de salud con datos: CrearPolizaSaludRequest[clienteId=1, primaMensual=0, fechaInicio=2026-03-03, fechaFin=2026-03-03, cobertura=CLIENTE_FAMILIA, miembrosFamilia=[MiembroFamiliaRequest[tipoDocumento=CC, numeroDocumento=string, nombres=string, apellidos=string, email=alejo@gmail.com, telefono=string, fechaNacimiento=2000-03-03, parentesco=conyuge, tarifaAdicional=0]]]
+2026-03-02 23:50:23.525 DEBUG [http-nio-8080-exec-8] org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.activo,
+        c1_0.fecha_actualizacion,
+        c1_0.fecha_creacion,
+        c1_0.persona_id 
+    from
+        clientes c1_0 
+    where
+        c1_0.id=?
+2026-03-02 23:50:23.666 DEBUG [http-nio-8080-exec-8] org.hibernate.SQL - 
+    select
+        p1_0.id,
+        p1_0.apellidos,
+        p1_0.email,
+        p1_0.fecha_actualizacion,
+        p1_0.fecha_creacion,
+        p1_0.fecha_nacimiento,
+        p1_0.nombres,
+        p1_0.numero_documento,
+        p1_0.telefono,
+        p1_0.tipo_documento 
+    from
+        personas p1_0 
+    where
+        p1_0.numero_documento=? 
+        and p1_0.tipo_documento=?
+2026-03-02 23:50:23.698 DEBUG [http-nio-8080-exec-8] org.hibernate.SQL - 
+    select
+        top (?) p1_0.id 
+    from
+        personas p1_0 
+    where
+        p1_0.email=?
+2026-03-02 23:50:23.704 DEBUG [http-nio-8080-exec-8] org.hibernate.SQL - 
+    insert 
+    into
+        polizas
+        (cliente_id, estado, fecha_actualizacion, fecha_creacion, fecha_fin, fecha_inicio, numero_poliza, prima_mensual, tipo_poliza) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, 'SALUD')
+2026-03-02 23:50:23.710 DEBUG [http-nio-8080-exec-8] org.hibernate.SQL - 
+    insert 
+    into
+        polizas_salud
+        (cobertura, id) 
+    values
+        (?, ?)
+2026-03-02 23:50:23.720 ERROR [http-nio-8080-exec-8] a.s.a.e.GlobalExceptionHandler - Error no ApiResponseApp: 
+org.springframework.dao.InvalidDataAccessApiUsageException: Detached entity passed to persist: api.segurosbolivar.domain.entities.Persona
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:189)
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.convertHibernateAccessException(HibernateExceptionTranslator.java:131)
+	at org.springframework.orm.jpa.hibernate.HibernateExceptionTranslator.translateExceptionIfPossible(HibernateExceptionTranslator.java:109)
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.translateExceptionIfPossible(HibernateJpaDialect.java:223)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.translateExceptionIfPossible(AbstractEntityManagerFactoryBean.java:576)
+	at org.springframework.dao.support.ChainedPersistenceExceptionTranslator.translateExceptionIfPossible(ChainedPersistenceExceptionTranslator.java:61)
+	at org.springframework.dao.support.DataAccessUtils.translateIfNecessary(DataAccessUtils.java:346)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:157)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:166)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:222)
+	at jdk.proxy11/jdk.proxy11.$Proxy232.save(Unknown Source)
+	at api.segurosbolivar.services.implementations.PolizaService.creaPolizaSalud(PolizaService.java:170)
+	at api.segurosbolivar.api.controllers.PolizaController.crearSalud(PolizaController.java:188)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:128)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1779)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:946)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:480)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:57)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.hibernate.PersistentObjectException: Detached entity passed to persist: api.segurosbolivar.domain.entities.Persona
+	at org.hibernate.event.internal.DefaultPersistEventListener.persist(DefaultPersistEventListener.java:84)
+	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:73)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:149)
+	at org.hibernate.internal.SessionImpl.firePersist(SessionImpl.java:731)
+	at org.hibernate.internal.SessionImpl.persist(SessionImpl.java:678)
+	at org.hibernate.engine.spi.CascadingActions$6.cascade(CascadingActions.java:281)
+	at org.hibernate.engine.spi.CascadingActions$6.cascade(CascadingActions.java:269)
+	at org.hibernate.engine.internal.Cascade.cascadeToOne(Cascade.java:533)
+	at org.hibernate.engine.internal.Cascade.cascadeAssociation(Cascade.java:436)
+	at org.hibernate.engine.internal.Cascade.cascadeProperty(Cascade.java:217)
+	at org.hibernate.engine.internal.Cascade.cascade(Cascade.java:158)
+	at org.hibernate.event.internal.AbstractSaveEventListener.cascadeBeforeSave(AbstractSaveEventListener.java:467)
+	at org.hibernate.event.internal.AbstractSaveEventListener.performSaveOrReplicate(AbstractSaveEventListener.java:283)
+	at org.hibernate.event.internal.AbstractSaveEventListener.performSave(AbstractSaveEventListener.java:215)
+	at org.hibernate.event.internal.AbstractSaveEventListener.saveWithGeneratedId(AbstractSaveEventListener.java:133)
+	at org.hibernate.event.internal.DefaultPersistEventListener.entityIsTransient(DefaultPersistEventListener.java:145)
+	at org.hibernate.event.internal.DefaultPersistEventListener.persist(DefaultPersistEventListener.java:89)
+	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:73)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:149)
+	at org.hibernate.internal.SessionImpl.firePersist(SessionImpl.java:731)
+	at org.hibernate.internal.SessionImpl.persist(SessionImpl.java:678)
+	at org.hibernate.engine.spi.CascadingActions$6.cascade(CascadingActions.java:281)
+	at org.hibernate.engine.spi.CascadingActions$6.cascade(CascadingActions.java:269)
+	at org.hibernate.engine.internal.Cascade.cascadeToOne(Cascade.java:533)
+	at org.hibernate.engine.internal.Cascade.cascadeAssociation(Cascade.java:436)
+	at org.hibernate.engine.internal.Cascade.cascadeProperty(Cascade.java:217)
+	at org.hibernate.engine.internal.Cascade.cascadeCollectionElements(Cascade.java:577)
+	at org.hibernate.engine.internal.Cascade.cascadeCollection(Cascade.java:488)
+	at org.hibernate.engine.internal.Cascade.cascadeAssociation(Cascade.java:451)
+	at org.hibernate.engine.internal.Cascade.cascadeProperty(Cascade.java:217)
+	at org.hibernate.engine.internal.Cascade.cascade(Cascade.java:158)
+	at org.hibernate.event.internal.AbstractSaveEventListener.cascadeAfterSave(AbstractSaveEventListener.java:498)
+	at org.hibernate.event.internal.AbstractSaveEventListener.performSaveOrReplicate(AbstractSaveEventListener.java:297)
+	at org.hibernate.event.internal.AbstractSaveEventListener.performSave(AbstractSaveEventListener.java:215)
+	at org.hibernate.event.internal.AbstractSaveEventListener.saveWithGeneratedId(AbstractSaveEventListener.java:133)
+	at org.hibernate.event.internal.DefaultPersistEventListener.entityIsTransient(DefaultPersistEventListener.java:145)
+	at org.hibernate.event.internal.DefaultPersistEventListener.persist(DefaultPersistEventListener.java:89)
+	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:73)
+	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:49)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:138)
+	at org.hibernate.internal.SessionImpl.firePersist(SessionImpl.java:689)
+	at org.hibernate.internal.SessionImpl.persist(SessionImpl.java:672)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.orm.jpa.ExtendedEntityManagerCreator$ExtendedEntityManagerInvocationHandler.invoke(ExtendedEntityManagerCreator.java:362)
+	at jdk.proxy11/jdk.proxy11.$Proxy229.persist(Unknown Source)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.orm.jpa.SharedEntityManagerCreator$SharedEntityHandlerInvocationHandler.invokeMethod(SharedEntityManagerCreator.java:240)
+	at org.springframework.orm.jpa.SharedEntityManagerCreator$SharedEntityManagerInvocationHandler.invoke(SharedEntityManagerCreator.java:386)
+	at jdk.proxy11/jdk.proxy11.$Proxy229.persist(Unknown Source)
+	at org.springframework.data.jpa.repository.support.SimpleJpaRepository.save(SimpleJpaRepository.java:664)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker$RepositoryFragmentMethodInvoker.lambda$new$0(RepositoryMethodInvoker.java:278)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:169)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.RepositoryComposition$RepositoryFragments.invoke(RepositoryComposition.java:545)
+	at org.springframework.data.repository.core.support.RepositoryComposition.invoke(RepositoryComposition.java:290)
+	at org.springframework.data.repository.core.support.RepositoryFactorySupport$ImplementationMethodExecutionInterceptor.invoke(RepositoryFactorySupport.java:690)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:171)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:146)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:135)
+	... 50 common frames omitted
+2026-03-02 23:50:23.727 WARN  [http-nio-8080-exec-8] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.dao.InvalidDataAccessApiUsageException: Detached entity passed to persist: api.segurosbolivar.domain.entities.Persona]
